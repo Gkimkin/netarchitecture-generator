@@ -54,6 +54,21 @@ sites:
           name: MGMT_VLAN
           description: "Network_Management"
           required_ips: 10
+  Kisumu_Branch:
+    routers: [KSM_Core_Router]
+    firewalls: [KSM_FW]
+    switches: [KSM_Access_SW1]
+    users: [KSM_Employees]
+    ip_requirements:
+      vlans:
+        - id: 10
+          name: DATA_VLAN
+          description: "Kisumu_Data"
+          required_ips: 50
+        - id: 20
+          name: VOICE_VLAN
+          description: "Kisumu_Voice"
+          required_ips: 15
 
 links:
   - {from: HQ_Core_Router, to: HQ_FW_Primary, label: "Gi0/0"}
@@ -66,3 +81,9 @@ links:
   - {from: NKU_Access_SW1, to: NKU_Employees}
   # --- Direct Private WAN Link for OSPF ---
   - {from: HQ_Core_Router, to: NKU_Core_Router, label: "MPLS_Backup", style: dashed}
+  # --- NEW WAN LINK ADDED HERE ---
+  - {from: HQ_Core_Router, to: KSM_Core_Router, label: "Fiber_Link"}
+   # --- NEW: Internal Links for Kisumu Branch ---
+  - {from: KSM_Core_Router, to: KSM_FW}
+  - {from: KSM_Core_Router, to: KSM_Access_SW1}
+  - {from: KSM_Access_SW1, to: KSM_Employees}

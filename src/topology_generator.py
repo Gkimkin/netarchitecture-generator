@@ -38,7 +38,7 @@ def _normalize_links(network_data):
 
 def generate_topology(network_data, output_dir="output"):
     os.makedirs(output_dir, exist_ok=True)
-    graph_attr = {"fontsize": "14", "bgcolor": "white", "pad": "0.5"}
+    graph_attr = {"fontsize": "14", "bgcolor": "white", "pad": "0.5", "compound": "true"}
     project_name = network_data.get("project_name", "Network_Topology")
     direction = network_data.get("direction", "TB")
     auto_connect = network_data.get("auto_connect", True)
