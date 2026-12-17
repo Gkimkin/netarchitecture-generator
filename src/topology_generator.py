@@ -5,7 +5,7 @@ from diagrams import Diagram, Cluster
 from diagrams.generic.network import Router, Switch, Firewall
 from diagrams.onprem.network import Internet
 from diagrams.onprem.client import Users
-from ipam_engine import generate_ipam_csv
+from ipam_engine import generate_ipam_csv, generate_cisco_configs
 
 # Map YAML node "type" strings to diagrams classes
 NODE_TYPES = {
@@ -145,6 +145,7 @@ if __name__ == "__main__":
         try:
             cfg = load_config(args.config)
             generate_topology(cfg, output_dir=args.output)
-            generate_ipam_csv(cfg, output_dir=args.output) # <-- ADD THIS LINE
+            generate_ipam_csv(cfg, output_dir=args.output)
+            generate_cisco_configs(cfg, output_dir=args.output) # <-- ADD THIS
         except Exception as e:
             print(f"[!] Error: {e}")

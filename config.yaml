@@ -4,6 +4,8 @@ auto_connect: false
 
 # --- NEW: Global IP Pool ---
 ip_pool: "10.10.0.0/16" 
+wan_pool: "172.16.0.0/16"   # <-- NEW: Dedicated pool for WAN links
+ospf_area: 0                # <-- NEW: OSPF Area ID
 
 external:
   clouds:
@@ -19,11 +21,17 @@ sites:
     # --- NEW: IP Requirements ---
     ip_requirements:
       vlans:
-        - name: DATA_VLAN
+        - id: 10
+          name: DATA_VLAN
+          description: "Employee_Workstations"
           required_ips: 100
-        - name: VOICE_VLAN
+        - id: 20
+          name: VOICE_VLAN
+          description: "IP_Phones"
           required_ips: 20
-        - name: MGMT_VLAN
+        - id: 99
+          name: MGMT_VLAN
+          description: "Network_Management"
           required_ips: 10
 
   Nakuru_Branch:
@@ -34,10 +42,18 @@ sites:
     # --- NEW: IP Requirements ---
     ip_requirements:
       vlans:
-        - name: DATA_VLAN
-          required_ips: 40
-        - name: VOICE_VLAN
-          required_ips: 5
+        - id: 10
+          name: DATA_VLAN
+          description: "Employee_Workstations"
+          required_ips: 100
+        - id: 20
+          name: VOICE_VLAN
+          description: "IP_Phones"
+          required_ips: 20
+        - id: 99
+          name: MGMT_VLAN
+          description: "Network_Management"
+          required_ips: 10
 
 links:
   - {from: HQ_Core_Router, to: HQ_FW_Primary, label: "Gi0/0"}
@@ -48,3 +64,5 @@ links:
   - {from: NKU_FW, to: Safaricom_WAN, label: "Branch Primary"}
   - {from: NKU_Core_Router, to: NKU_Access_SW1}
   - {from: NKU_Access_SW1, to: NKU_Employees}
+  # --- Direct Private WAN Link for OSPF ---
+  - {from: HQ_Core_Router, to: NKU_Core_Router, label: "MPLS_Backup", style: dashed}
