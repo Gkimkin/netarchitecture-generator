@@ -69,19 +69,65 @@ def generate_topology(network_data, output_dir="output"):
 
     print(f"[+] Success! Topology generated at: {output_path}.png")
 
+SAMPLE_CONFIG = """\
+# VRQ Multi-Site Example — edit this file and run:
+#   python3 src/topology_generator.py generate -c config.yaml
+project_name: "MyNetwork_Demo"
+
+sites:
+  Site_A:
+    routers: [Core_Router_A]
+    switches: [Access_SW_A1, Access_SW_A2]
+    users: [Users_A]
+  Site_B:
+    routers: [Core_Router_B]
+    switches: [Access_SW_B1]
+    users: [Users_B]
+  Site_C:
+    routers: [Core_Router_C]
+    switches: [Access_SW_C1]
+    users: [Users_C]
+
+wan_links:
+  - [Core_Router_A, Core_Router_B]
+  - [Core_Router_A, Core_Router_C]
+"""
+
+def cmd_init(output_path):
+    """Writes a sample config.yaml so users can generate a demo instantly."""
+    if os.path.exists(output_path):
+        print(f"[!] '{output_path}' already exists. Not overwriting.")
+        return
+    with open(output_path, "w") as f:
+        f.write(SAMPLE_CONFIG)
+    print(f"[+] Sample config written to '{output_path}'.")
+    print(f"[+] Now run:  python3 src/topology_generator.py generate -c {output_path}")
+
 if __name__ == "__main__":
-    # Set up CLI argument parsing
-    parser = argparse.ArgumentParser(description="Generate Network Topology Diagrams from YAML config.")
-    parser.add_argument("-c", "--config", type=str, default="config.yaml", 
-                        help="Path to the YAML configuration file (default: config.yaml)")
-    parser.add_argument("-o", "--output", type=str, default="output", 
-                        help="Output directory for generated files (default: output)")
-    
+    parser = argparse.ArgumentParser(
+        description="Generate network topology diagrams from a YAML config."
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # 'init' subcommand
+    init_parser = subparsers.add_parser("init", help="Create a sample config.yaml")
+    init_parser.add_argument("-o", "--output", type=str, default="config.yaml",
+                             help="Path to write the sample config (default: config.yaml)")
+
+    # 'generate' subcommand
+    gen_parser = subparsers.add_parser("generate", help="Render a topology diagram")
+    gen_parser.add_argument("-c", "--config", type=str, default="config.yaml",
+                            help="Path to the YAML configuration file")
+    gen_parser.add_argument("-o", "--output", type=str, default="output",
+                            help="Output directory for generated files")
+
     args = parser.parse_args()
 
-    try:
-        # Load the config and generate the topology
-        network_config = load_config(args.config)
-        generate_topology(network_config, output_dir=args.output)
-    except Exception as e:
-        print(f"[!] Error: {e}")
+    if args.command == "init":
+        cmd_init(args.output)
+    elif args.command == "generate":
+        try:
+            network_config = load_config(args.config)
+            generate_topology(network_config, output_dir=args.output)
+        except Exception as e:
+            print(f"[!] Error: {e}")
