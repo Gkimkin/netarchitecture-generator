@@ -1,24 +1,50 @@
-# config.yaml - Network Architecture Requirements
-project_name: "Startup_MultiSite"
+project_name: "VRQ_Multi_ISP_Redundant"
+direction: LR
+auto_connect: false
+
+# --- NEW: Global IP Pool ---
+ip_pool: "10.10.0.0/16" 
+
+external:
+  clouds:
+    - name: Safaricom_WAN
+      label: "Safaricom (Primary ISP)"
 
 sites:
   Nairobi_HQ:
-    routers:
-      - HQ_Core_Router
-    switches:
-      - HQ_Access_SW1
-      - HQ_Access_SW2
-    users:
-      - HQ_Employees
+    routers: [HQ_Core_Router]
+    firewalls: [HQ_FW_Primary]
+    switches: [HQ_Access_SW1]
+    users: [HQ_Employees]
+    # --- NEW: IP Requirements ---
+    ip_requirements:
+      vlans:
+        - name: DATA_VLAN
+          required_ips: 100
+        - name: VOICE_VLAN
+          required_ips: 20
+        - name: MGMT_VLAN
+          required_ips: 10
 
-  Mombasa_Branch:
-    routers:
-      - MBA_Core_Router
-    switches:
-      - MBA_Access_SW1
-    users:
-      - MBA_Employees
+  Nakuru_Branch:
+    routers: [NKU_Core_Router]
+    firewalls: [NKU_FW]
+    switches: [NKU_Access_SW1]
+    users: [NKU_Employees]
+    # --- NEW: IP Requirements ---
+    ip_requirements:
+      vlans:
+        - name: DATA_VLAN
+          required_ips: 40
+        - name: VOICE_VLAN
+          required_ips: 5
 
-# Define the WAN links between sites
-wan_links:
-  - [HQ_Core_Router, MBA_Core_Router]
+links:
+  - {from: HQ_Core_Router, to: HQ_FW_Primary, label: "Gi0/0"}
+  - {from: HQ_FW_Primary, to: Safaricom_WAN, label: "100 Mbps"}
+  - {from: HQ_Core_Router, to: HQ_Access_SW1}
+  - {from: HQ_Access_SW1, to: HQ_Employees}
+  - {from: NKU_Core_Router, to: NKU_FW}
+  - {from: NKU_FW, to: Safaricom_WAN, label: "Branch Primary"}
+  - {from: NKU_Core_Router, to: NKU_Access_SW1}
+  - {from: NKU_Access_SW1, to: NKU_Employees}

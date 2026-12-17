@@ -1,0 +1,17 @@
+project_name: "Three_Site_Star"
+sites:
+  Nairobi_HQ:
+    routers: [HQ_Core_Router]
+    switches: [HQ_Access_SW1, HQ_Access_SW2]
+    users: [HQ_Employees]
+  Mombasa_Branch:
+    routers: [MBA_Core_Router]
+    switches: [MBA_Access_SW1]
+    users: [MBA_Employees]
+  Kisumu_Branch:
+    routers: [KSM_Core_Router]
+    switches: [KSM_Access_SW1]
+    users: [KSM_Employees]
+wan_links:
+  - [HQ_Core_Router, MBA_Core_Router]
+  - [HQ_Core_Router, KSM_Core_Router]

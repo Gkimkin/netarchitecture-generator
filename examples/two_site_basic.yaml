@@ -1,0 +1,12 @@
+project_name: "Two_Site_Basic"
+sites:
+  Site_A:
+    routers: [Rtr_A]
+    switches: [SW_A]
+    users: [Users_A]
+  Site_B:
+    routers: [Rtr_B]
+    switches: [SW_B]
+    users: [Users_B]
+wan_links:
+  - [Rtr_A, Rtr_B]

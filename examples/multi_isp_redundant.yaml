@@ -1,0 +1,44 @@
+project_name: "Multi_ISP_Redundant_Design"
+direction: LR
+auto_connect: false   # we define every link explicitly for full control
+
+external:
+  clouds:
+    - name: Safaricom_WAN
+      label: "Safaricom (Primary ISP)"
+    - name: Airtel_WAN
+      label: "Airtel Kenya (Backup ISP)"
+
+sites:
+  Nairobi_HQ:
+    routers: [HQ_Core_Router]
+    firewalls: [HQ_FW_Primary, HQ_FW_Backup]
+    switches: [HQ_Access_SW1]
+    users: [HQ_Employees]
+  Nakuru_Branch:
+    routers: [NKU_Core_Router]
+    firewalls: [NKU_FW]
+    switches: [NKU_Access_SW1]
+    users: [NKU_Employees]
+
+links:
+  # --- HQ internal redundancy: core router dual-homed to both edge firewalls ---
+  - {from: HQ_Core_Router, to: HQ_FW_Primary, label: "Gi0/0"}
+  - {from: HQ_Core_Router, to: HQ_FW_Backup,  label: "Gi0/1", style: dashed}
+
+  # --- HQ to ISPs (primary solid, backup dashed) ---
+  - {from: HQ_FW_Primary, to: Safaricom_WAN, label: "100 Mbps"}
+  - {from: HQ_FW_Backup,  to: Airtel_WAN,    label: "50 Mbps", style: dashed}
+
+  # --- Branch: single ISP (cost-effective), no dual-homing ---
+  - {from: NKU_Core_Router, to: NKU_FW}
+  - {from: NKU_FW, to: Safaricom_WAN, label: "Branch Primary"}
+
+  # --- Private WAN backup: survives a full ISP outage ---
+  - {from: HQ_Core_Router, to: NKU_Core_Router, label: "MPLS Backup", style: dashed}
+
+  # --- Access layer ---
+  - {from: HQ_Core_Router, to: HQ_Access_SW1}
+  - {from: HQ_Access_SW1, to: HQ_Employees}
+  - {from: NKU_Core_Router, to: NKU_Access_SW1}
+  - {from: NKU_Access_SW1, to: NKU_Employees}
