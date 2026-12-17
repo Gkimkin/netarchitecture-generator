@@ -1,0 +1,24 @@
+# config.yaml - Network Architecture Requirements
+project_name: "Startup_MultiSite"
+
+sites:
+  Nairobi_HQ:
+    routers:
+      - HQ_Core_Router
+    switches:
+      - HQ_Access_SW1
+      - HQ_Access_SW2
+    users:
+      - HQ_Employees
+
+  Mombasa_Branch:
+    routers:
+      - MBA_Core_Router
+    switches:
+      - MBA_Access_SW1
+    users:
+      - MBA_Employees
+
+# Define the WAN links between sites
+wan_links:
+  - [HQ_Core_Router, MBA_Core_Router]
