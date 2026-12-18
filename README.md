@@ -61,7 +61,7 @@ NetArchitect comes with three pre-built examples in the `examples/` directory to
 Perfect for understanding the basic flow of the tool.
 ```bash
 python3 src/topology_generator.py generate -c examples/two_site_basic.yaml -o output/basic
-
+```
 ---
 
 **2. Multi-Site Scaling (3-Site Star Topology)**
@@ -69,8 +69,10 @@ Demonstrates how the tool scales to multiple branches without changing any Pytho
 ```bash
 python3 src/topology_generator.py generate -c examples/three_site_star.yaml -o output/star
 ```
+
 ---
-**3. Enterprise Showcase (Multi-ISP Redundant Design) **⭐
+
+<b>3. Enterprise Showcase (Multi-ISP Redundant Design)</b> ⭐
 This is the ultimate test. It generates a dual-homed HQ (Safaricom + Airtel), a cost-effective single-ISP branch, and a private MPLS backup link. It features redundant firewalls and dashed/solid lines to indicate primary vs. backup paths.
 ```bash
 python3 src/topology_generator.py generate -c examples/multi_isp_redundant.yaml -o output/enterprise
@@ -89,16 +91,23 @@ nano my_network.yaml
 
 # Generate your custom topology and configs
 python3 src/topology_generator.py generate -c my_network.yaml -o output/custom
+```
 
-🤝 **Contributing**
+---
+
+<p>🤝 <b>Contributing</b></p> 
 Contributions are welcome! Please read CONTRIBUTING.md for guidelines on how to add new features (like BGP templates or NAT rules) without breaking the core logic.
-🛡️ **Security & Ethical Use**
 
-    **Safe Parsing:** Uses yaml.safe_load() to prevent deserialization vulnerabilities.
-    **Local Execution:** Runs entirely offline on your local machine. No data is sent to external servers.
-    **Disclaimer:** This tool is designed for authorized network planning, educational purposes, and legitimate enterprise automation. Always review generated configurations before deploying to production networks.
+---
 
+🛡️ <b>Security & Ethical Use</b>
+   <p><b>Safe Parsing:</b>Uses yaml.safe_load() to prevent deserialization vulnerabilities.</p> 
+    <p><b>Local Execution:</b> Runs entirely offline on your local machine. No data is sent to external servers.</p> 
+    <p><b>Disclaimer:</b> This tool is designed for authorized network planning, educational purposes, and legitimate enterprise automation. Always review generated configurations before deploying to production networks.</p> 
+
+---
 📄 **License**
+
 This project is licensed under the MIT License - see the LICENSE
  file for details.
 
